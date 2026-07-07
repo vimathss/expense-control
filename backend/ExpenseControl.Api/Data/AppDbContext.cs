@@ -1,3 +1,17 @@
+/* ANOTAÇÕES
+
+1. funções do comando: dotnet ef migrations add InitialCreate
+    - Ler AppDbContext
+    - Ler os DbSet<> -> Verificar as propriedades, entidades e relacionamentos
+    - Gerar SQL
+    - Criar uma Migration
+
+2. funções do comando: dotnet ef database update
+    - Verifica as Migrations
+    - Faz comandos SQL
+    - Gera o Banco de Dados (expensecontrol.db)
+
+*/
 using ExpenseControl.Api.Models;
 using Microsoft.EntityFrameworkCore;
 
