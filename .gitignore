@@ -5,6 +5,9 @@
 bin/
 obj/
 
+# Pasta de Anotações Vicente Pedroso
+anotations/
+
 # Arquivos de usuário do Visual Studio
 .vs/
 *.user
