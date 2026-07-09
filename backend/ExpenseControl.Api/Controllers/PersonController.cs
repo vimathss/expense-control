@@ -1,4 +1,6 @@
 using ExpenseControl.Api.Data;
+using ExpenseControl.Api.DTOs;
+using ExpenseControl.Api.Mappers;
 using ExpenseControl.Api.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -18,7 +20,11 @@ public class PersonController : ControllerBase
     public IActionResult GetAll()
     {
         var people = _context.People.ToList();
-        return Ok(people);
+        var response = people
+                .Select(PersonMapper.ToResponse)
+                .ToList();
+
+        return Ok(response);
     }
 
     [HttpGet("{id}")]
@@ -31,21 +37,23 @@ public class PersonController : ControllerBase
             return NotFound();
         }
 
-        return Ok(person);
+        return Ok(PersonMapper.ToResponse(person));
     }
 
     [HttpPost]
-    public IActionResult Create(Person person)
+    public IActionResult Create([FromBody] CreatePersonDto dto)
     {
-        _context.People.Add(person);
+        var newPerson = PersonMapper.ToEntity(dto);
+        
+        _context.People.Add(newPerson);
         _context.SaveChanges();
 
-
+        var response = PersonMapper.ToResponse(newPerson);
 
         return CreatedAtAction(
             nameof(GetById),
-            new { id = person.Id },
-            person
+            new { id = response.Id },
+            response
         );
     }
 
