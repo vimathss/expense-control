@@ -2,7 +2,7 @@ using ExpenseControl.Api.Data;
 using ExpenseControl.Api.DTOs;
 using ExpenseControl.Api.Mappers;
 using Microsoft.AspNetCore.Mvc;
-
+using Microsoft.EntityFrameworkCore;
 namespace ExpenseControl.Api.Controllers;
 
 [ApiController]
@@ -70,6 +70,16 @@ public class PersonController : ControllerBase
         _context.SaveChanges();
 
         return NoContent();
+    }
+
+    [HttpGet("summary")]
+    public IActionResult GetSumary()
+    {
+        var people = _context.People
+                .Include(p => p.Transactions)
+                .ToList();
+                
+        return Ok(people);
     }
 
 
