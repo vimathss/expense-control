@@ -1,6 +1,7 @@
 using ExpenseControl.Api.Data;
 using ExpenseControl.Api.DTOs;
 using ExpenseControl.Api.Mappers;
+using ExpenseControl.Api.Enums;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 namespace ExpenseControl.Api.Controllers;
@@ -43,7 +44,7 @@ public class PersonController : ControllerBase
     public IActionResult Create([FromBody] CreatePersonDto dto)
     {
         var newPerson = PersonMapper.ToEntity(dto);
-        
+
         _context.People.Add(newPerson);
         _context.SaveChanges();
 
@@ -72,16 +73,32 @@ public class PersonController : ControllerBase
         return NoContent();
     }
 
+    // End-point para buscar o Relatório Financeiro de todas pessoas
     [HttpGet("summary")]
     public IActionResult GetSumary()
     {
         var people = _context.People
                 .Include(p => p.Transactions)
                 .ToList();
-                
-        return Ok(people);
+
+        var summaries = new List<PersonSummaryDto>();
+
+        foreach (var person in people) // Cria para cada pessoa um relatório individual
+        {
+            var personIncomes = person.Transactions.Where(transaction => transaction.Type == TransactionType.Income).Sum(transaction => transaction.Value);
+            var personExpenses = person.Transactions.Where(transaction => transaction.Type == TransactionType.Expense).Sum(transaction => transaction.Value);
+
+            var summary = PersonSummaryMapper.ToResponse(person, personIncomes, personExpenses);
+
+            summaries.Add(summary);
+        }
+
+        var totalIncome = summaries.Sum(summary => summary.TotalIncome);
+        var totalExpense = summaries.Sum(summary => summary.TotalExpense);
+        
+        var response = SummaryMapper.ToResponse(summaries, totalIncome, totalExpense);
+
+        return Ok(response);
     }
-
-
 
 }
