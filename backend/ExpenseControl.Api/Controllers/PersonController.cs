@@ -1,7 +1,6 @@
 using ExpenseControl.Api.Data;
 using ExpenseControl.Api.DTOs;
 using ExpenseControl.Api.Mappers;
-using ExpenseControl.Api.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ExpenseControl.Api.Controllers;

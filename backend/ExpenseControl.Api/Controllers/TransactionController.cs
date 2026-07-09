@@ -1,4 +1,3 @@
-using ExpenseControl.Api.Models;
 using ExpenseControl.Api.Enums;
 using ExpenseControl.Api.Data;
 using ExpenseControl.Api.Mappers;
@@ -70,7 +69,7 @@ public class TransactionController : ControllerBase
         }
 
         var response = TransactionMapper.ToResponse(transaction);
-        
+
         return Ok(response);
     }
 
