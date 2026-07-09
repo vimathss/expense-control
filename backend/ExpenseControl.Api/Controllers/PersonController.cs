@@ -40,7 +40,13 @@ public class PersonController : ControllerBase
         _context.People.Add(person);
         _context.SaveChanges();
 
-        return Created(string.Empty, person);
+
+
+        return CreatedAtAction(
+            nameof(GetById),
+            new { id = person.Id },
+            person
+        );
     }
 
     [HttpDelete("{id}")]
