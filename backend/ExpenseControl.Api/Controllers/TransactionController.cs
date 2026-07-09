@@ -9,7 +9,7 @@ namespace ExpenseControl.Api.Controllers;
 
 [ApiController]
 [Route("api/transactions")]
-public class TransactionController: ControllerBase
+public class TransactionController : ControllerBase
 {
     private readonly AppDbContext _context;
 
@@ -17,7 +17,7 @@ public class TransactionController: ControllerBase
     {
         _context = context;
     }
-    
+
     [HttpPost]
     public IActionResult Create([FromBody] CreateTransactionDto dto)
     {
@@ -29,7 +29,7 @@ public class TransactionController: ControllerBase
         }
 
         // REGRA DE NEGÓCIO: Menores de 18 anos não podem ter transações do tipo "RENDA"
-        if(person.Age < 18 && dto.Type == TransactionType.Income)
+        if (person.Age < 18 && dto.Type == TransactionType.Income)
         {
             return BadRequest("Menores de idade só podem cadastrar despesas");
         }
@@ -38,14 +38,40 @@ public class TransactionController: ControllerBase
         _context.Transactions.Add(newTransaction);
         _context.SaveChanges();
 
-        return Created(string.Empty, TransactionMapper.ToResponse(newTransaction));
+        var response = TransactionMapper.ToResponse(newTransaction);
+
+        return CreatedAtAction(
+            nameof(GetById),
+            new { id = response.Id },
+            response
+        );
     }
 
     [HttpGet]
     public IActionResult GetAll()
     {
         var transactions = _context.Transactions.ToList();
-        return Ok(transactions);
+        var response = transactions
+                .Select(TransactionMapper.ToResponse)
+                .ToList();
+
+        return Ok(response);
+    }
+
+    [HttpGet("{id}")]
+
+    public IActionResult GetById(Guid id)
+    {
+        var transaction = _context.Transactions.Find(id);
+
+        if (transaction == null)
+        {
+            return NotFound();
+        }
+
+        var response = TransactionMapper.ToResponse(transaction);
+        
+        return Ok(response);
     }
 
 
