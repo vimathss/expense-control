@@ -15,6 +15,12 @@ export async function createPerson(data: CreatePersonRequest) {
     return response.data;
 }
 
+export async function deletePerson(id: string) {
+    const response = await api.delete<PersonResponse>(`/people/${id}`);
+
+    return response.data;
+}
+
 export async function getFinancialSummary(): Promise<DashBoardSummaryResponse> {
     const response = await api.get<DashBoardSummaryResponse>("/people/summary")
     return response.data

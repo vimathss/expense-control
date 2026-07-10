@@ -1,0 +1,34 @@
+.tableConteiner {
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
+}
+
+.table {
+    width: 100%;
+    justify-content: center;
+    border-color: black 1px solid;
+    border-collapse: collapse;
+    max-height: 500px;
+}
+
+.table th {
+    padding-inline: 1rem;
+    text-align: center;
+    font-family: var(--font-title);
+    background-color: var(--color-surface-secondary);
+    font-weight: 400;
+}
+
+
+
+.table tbody tr td {
+    padding-block: 5px;
+    font-size: small;
+    text-align: center;
+}
+
+th,td {
+    white-space: nowrap;
+}

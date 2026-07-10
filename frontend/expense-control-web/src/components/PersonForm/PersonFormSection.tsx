@@ -1,3 +1,4 @@
+import { PersonTable } from "../Table/PersonTable";
 import { PersonForm } from "./PersonForm";
 import styles from "./PersonFormSection.module.css"
 
@@ -9,7 +10,7 @@ export function PersonFormSection() {
                 <PersonForm />
             </aside>
             <aside className={styles.tableSide}>
-                aiai
+                <PersonTable/>
             </aside>
         </section>
     )
