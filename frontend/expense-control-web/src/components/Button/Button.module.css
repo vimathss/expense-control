@@ -1,0 +1,9 @@
+.buttonConteiner {
+    width: 100%;
+    padding-block: var(--spacing-sm);
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    font-weight: bolder;
+    transition: var(--transition);
+};
+

@@ -3,6 +3,7 @@ import { TextInput } from "../TextInput/TextInput";
 import { Button } from "../Button/Button";
 import { createPerson } from "../../api/person.service";
 import axios from "axios";
+import styles from "./PersonForm.module.css"
 import type { CreatePersonRequest } from "../../types/Person/createPerson";
 
 export interface PersonFormData {
@@ -31,9 +32,10 @@ export function PersonForm() {
     }
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)}>
+        <form onSubmit={handleSubmit(onSubmit)} className={styles.formConteiner}>
             <TextInput
                 label="Nome"
+                placeholder="Ex: joao@gmail.com"
                 error={errors.name?.message}
                 {...register("name", { required: "Insira um nome válido" })}
             />
@@ -41,6 +43,7 @@ export function PersonForm() {
             <TextInput
                 label="Idade"
                 error={errors.age?.message}
+                placeholder="Ex: 19"
                 type="number"
                 {...register("age", {
                     valueAsNumber: true,

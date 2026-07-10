@@ -83,6 +83,10 @@ button{
     transition:var(--transition);
 }
 
+button:hover{
+    filter: brightness(1.4);
+}
+
 a{
 
     text-decoration:none;

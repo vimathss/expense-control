@@ -1,0 +1,17 @@
+.textInputConteiner{
+
+}
+
+.labelTitle{
+    opacity: 0.5;
+}
+
+.textInput{
+    border: 2px solid var(--color-border);
+    padding: var(--spacing-sm);
+}
+.errorLabel{
+    color: var(--color-danger);
+    font-size: small;
+    font-style: italic;
+}

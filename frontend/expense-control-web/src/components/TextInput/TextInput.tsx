@@ -1,4 +1,5 @@
 import type { InputHTMLAttributes } from "react";
+import styles from "./TextInput.module.css"
 
 type TextInputProps = InputHTMLAttributes<HTMLInputElement> & {
     label: string;
@@ -7,12 +8,12 @@ type TextInputProps = InputHTMLAttributes<HTMLInputElement> & {
 
 export function TextInput({ label, error, ...props }: TextInputProps) {
     return (
-        <div className="conteiner">
-            <p className="label-title">{label}</p>
-            <input {...props} />
+        <div className={styles.textInputConteiner}>
+            <p className={styles.labelTitle}>{label}</p>
+            <input className={styles.textInput} {...props} />
             
             {error && (
-                <p className="error-label">{error}</p>
+                <p className={styles.errorLabel}>{error}</p>
             )}
         </div>
     )
