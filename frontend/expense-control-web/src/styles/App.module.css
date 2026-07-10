@@ -3,9 +3,10 @@
     background-image: url("../assets/img/wallpaper.jpg");
     background-size: cover;
     display: flex;
-    justify-content: center;
+    justify-content: space-evenly;
     align-items: center;
     flex-direction: column;
+    padding-block: 50px;
     gap: 50px;
 }
 

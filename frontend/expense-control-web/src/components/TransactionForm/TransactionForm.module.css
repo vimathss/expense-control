@@ -1,0 +1,16 @@
+.formConteiner {
+    width: 100%;
+    height: 100%;
+    padding: var(--spacing-lg);
+    flex-direction: column;
+    display: flex;
+    gap: var(--spacing-md);
+
+}
+
+.formConteiner select {
+    width: 100%;
+    border: 2px solid var(--color-border);
+    padding: var(--spacing-sm);
+    color: gray;
+}

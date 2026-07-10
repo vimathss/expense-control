@@ -35,7 +35,7 @@ export function PersonForm() {
         <form onSubmit={handleSubmit(onSubmit)} className={styles.formConteiner}>
             <TextInput
                 label="Nome"
-                placeholder="Ex: joao@gmail.com"
+                placeholder="Ex: Vicente Pedroso"
                 error={errors.name?.message}
                 {...register("name", { required: "Insira um nome válido" })}
             />

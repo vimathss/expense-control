@@ -7,6 +7,7 @@ import type { CreateTransactionRequest } from "../../types/Transaction/createTra
 import type { PersonResponse } from "../../types/Person/person";
 import { getPeople } from "../../api/person.service";
 import { TransactionType } from "../../types/Transaction/transactionType";
+import styles from "./TransactionForm.module.css"
 import axios from "axios";
 
 export function TransactionForm() {
@@ -39,7 +40,7 @@ export function TransactionForm() {
     }, [])
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)}>
+        <form onSubmit={handleSubmit(onSubmit)} className={styles.formConteiner}>
             <TextInput
                 label="Descrição da transação"
                 placeholder="Ex: Conta de Luz"

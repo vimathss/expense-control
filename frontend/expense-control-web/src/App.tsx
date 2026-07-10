@@ -4,16 +4,11 @@ import { PersonFormSection } from "./components/PersonForm/PersonFormSection"
 import { TransactionFormSection } from "./components/TransactionForm/TransactionFormSection"
 
 function App() {
-
-
-
   return (
     <div className={styles.app}>
-
       <DashboardSection />
       <PersonFormSection />
       <TransactionFormSection/>
- 
     </div>
   )
 }
