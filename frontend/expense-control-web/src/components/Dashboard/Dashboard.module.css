@@ -1,0 +1,26 @@
+.dashboardTable{
+    width: 100%;
+    justify-content: center;
+    border-color: black 1px solid;
+    border-collapse: collapse;
+}
+
+.dashboardTable th{
+    padding-inline:1rem;
+    text-align:center;
+    font-family:var(--font-title);
+    background-color: var(--color-surface-secondary);
+    font-weight:600;
+}
+
+.dashboardTable tbody tr td{
+    padding-block: 5px;
+}
+
+.totalLine{
+    font-size: large;
+    font-weight: bold;
+    padding-block:  50px;
+    color: var(--color-text-light);
+    background-color: var(--color-primary);
+}

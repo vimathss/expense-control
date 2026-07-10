@@ -1,0 +1,11 @@
+.app{
+    width: 100%;
+    background-image: url("../assets/img/wallpaper.jpg");
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 50px;
+}
+
