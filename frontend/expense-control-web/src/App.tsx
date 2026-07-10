@@ -1,4 +1,3 @@
-import { useState } from "react"
 import { PersonForm } from "./components/PersonForm/PersonForm"
 
 function App() {

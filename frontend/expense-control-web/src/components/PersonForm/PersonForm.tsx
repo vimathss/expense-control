@@ -2,7 +2,12 @@ import { useState } from "react";
 import { TextInput } from "../TextInput/TextInput";
 import { Button } from "../Button/Button";
 import { createPerson } from "../../api/person.service";
-import { create } from "axios";
+import { PersonMapper } from "../../mappers/PersonMapper";
+
+export interface PersonFormData{
+    name: string;
+    age: string;
+}
 
 export function PersonForm(){
     const [name, setName] = useState("")
@@ -11,9 +16,9 @@ export function PersonForm(){
     async function  handleSubmit(event: React.SubmitEvent) {
         event.preventDefault()
 
-        const createdPerson = await createPerson({name, age: Number(age)})
+        const createdPerson = await createPerson(PersonMapper.toRequest({name, age}))
         alert(createPerson)
-        
+
         setName("")
         setAge("")
 
