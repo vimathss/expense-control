@@ -1,45 +1,55 @@
-import {useForm} from "react-hook-form"
+import { useForm } from "react-hook-form"
 import { TextInput } from "../TextInput/TextInput";
 import { Button } from "../Button/Button";
 import { createPerson } from "../../api/person.service";
+import axios from "axios";
 import type { CreatePersonRequest } from "../../types/Person/createPerson";
 
-export interface PersonFormData{
+export interface PersonFormData {
     name: string;
     age: string;
 }
 
 
-export function PersonForm(){
-    const {register, handleSubmit, reset, formState: {errors}} = useForm<CreatePersonRequest>()
+export function PersonForm() {
+    const { register, handleSubmit, reset, formState: { errors } } = useForm<CreatePersonRequest>()
 
     async function onSubmit(data: CreatePersonRequest) {
-        await createPerson(data)
+        try {
+            await createPerson(data)
+            reset()
+            alert("Pessoa criada com sucesso!")
 
-        reset()
-        
+        } catch (error) {
+            if (axios.isAxiosError(error)) {
+                alert("ERRO: " + error.response?.data)
+            }
+            console.log(error)
+        }
+
+
     }
 
-    return(
+    return (
         <form onSubmit={handleSubmit(onSubmit)}>
             <TextInput
                 label="Nome"
                 error={errors.name?.message}
-                {...register("name", {required: "Insira um nome válido"}) }
+                {...register("name", { required: "Insira um nome válido" })}
             />
 
             <TextInput
                 label="Idade"
                 error={errors.age?.message}
                 type="number"
-                {...register("age",{
+                {...register("age", {
                     valueAsNumber: true,
-                    min:{
-                        value:0,
+                    min: {
+                        value: 0,
                         message: "Idade inválida: Apenas aceito idades maiores que 0"
                     },
-                    max:{
-                        value:100,
+                    max: {
+                        value: 100,
                         message: "Idade inválida: Apenas aceito idades menores que 100"
                     },
                     required: "Insira uma idade válida"
@@ -47,7 +57,7 @@ export function PersonForm(){
                 })}
             />
 
-            <Button text="Cadastrar" type="submit"/>
+            <Button text="Cadastrar" type="submit" />
 
         </form>
 
