@@ -11,7 +11,7 @@ export interface PersonFormData{
 
 
 export function PersonForm(){
-    const {register, handleSubmit, reset} = useForm<CreatePersonRequest>()
+    const {register, handleSubmit, reset, formState: {errors}} = useForm<CreatePersonRequest>()
 
     async function onSubmit(data: CreatePersonRequest) {
         await createPerson(data)
@@ -24,16 +24,26 @@ export function PersonForm(){
         <form onSubmit={handleSubmit(onSubmit)}>
             <TextInput
                 label="Nome"
-                error="Insira um nome válido"
-                {...register("name")}
+                error={errors.name?.message}
+                {...register("name", {required: "Insira um nome válido"}) }
             />
 
             <TextInput
                 label="Idade"
-                error="Insira uma idade válido"
+                error={errors.age?.message}
                 type="number"
                 {...register("age",{
-                    valueAsNumber: true
+                    valueAsNumber: true,
+                    min:{
+                        value:0,
+                        message: "Idade inválida: Apenas aceito idades maiores que 0"
+                    },
+                    max:{
+                        value:100,
+                        message: "Idade inválida: Apenas aceito idades menores que 100"
+                    },
+                    required: "Insira uma idade válida"
+
                 })}
             />
 
