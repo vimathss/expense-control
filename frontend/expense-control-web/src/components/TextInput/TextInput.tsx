@@ -1,22 +1,15 @@
-type TextInputProps = {
+import type { InputHTMLAttributes } from "react";
+
+type TextInputProps = InputHTMLAttributes<HTMLInputElement> &{
     label: string;
-    value: string;
-    error: string;
-    onChange: (value: string) => void;
-    placeHolder?: string;
-    type?: string;
+    error: string
 };
 
-export function TextInput({label, value, error, onChange, placeHolder, type = "text"}: TextInputProps){
+export function TextInput({label, error, ...props}: TextInputProps){
     return(
         <div className="conteiner">
             <p className="label-title">{label}</p>
-            <input 
-                type={type}
-                value={value}
-                placeholder={placeHolder}
-                onChange={(event) => onChange(event.target.value)}
-                />
+            <input {...props} />
         <p className="error-label">{error}</p>
         </div>
     )

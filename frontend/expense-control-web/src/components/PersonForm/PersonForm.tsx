@@ -1,47 +1,40 @@
-import { useState } from "react";
+import {useForm} from "react-hook-form"
 import { TextInput } from "../TextInput/TextInput";
 import { Button } from "../Button/Button";
 import { createPerson } from "../../api/person.service";
-import { PersonMapper } from "../../mappers/PersonMapper";
+import type { CreatePersonRequest } from "../../types/createPerson";
 
 export interface PersonFormData{
     name: string;
     age: string;
 }
 
+
 export function PersonForm(){
-    const [name, setName] = useState("")
-    const [age, setAge] = useState("")
+    const {register, handleSubmit, reset} = useForm<CreatePersonRequest>()
 
-    async function  handleSubmit(event: React.SubmitEvent) {
-        event.preventDefault()
+    async function onSubmit(data: CreatePersonRequest) {
+        await createPerson(data)
 
-        const createdPerson = await createPerson(PersonMapper.toRequest({name, age}))
-        alert(createPerson)
-
-        setName("")
-        setAge("")
-
+        reset()
         
     }
 
     return(
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit(onSubmit)}>
             <TextInput
                 label="Nome"
                 error="Insira um nome válido"
-                placeHolder="Digite seu nome"
-                value={name}
-                onChange={setName}
+                {...register("name")}
             />
 
             <TextInput
                 label="Idade"
                 error="Insira uma idade válido"
-                placeHolder="Digite sua idade"
-                value={age}
-                onChange={setAge}
                 type="number"
+                {...register("age",{
+                    valueAsNumber: true
+                })}
             />
 
             <Button text="Cadastrar" type="submit"/>
