@@ -1,4 +1,4 @@
-import type { DashBoardSummaryResponse } from "../../types/dashboardSummary";
+import type { DashBoardSummaryResponse } from "../../types/Summary (Relatório Financeiro)/dashboardSummary";
 import { getFinancialSummary } from "../../api/person.service";
 import { useEffect, useState } from "react";
 

@@ -1,7 +1,7 @@
 import { api } from "./api";
-import type { PersonResponse } from "../types/person";
-import type { CreatePersonRequest } from "../types/createPerson";
-import type { DashBoardSummaryResponse } from "../types/dashboardSummary";
+import type { PersonResponse } from "../types/Person/person";
+import type { CreatePersonRequest } from "../types/Person/createPerson";
+import type { DashBoardSummaryResponse } from "../types/Summary (Relatório Financeiro)/dashboardSummary";
 
 export async function getPeople() {
     const response = await api.get<PersonResponse[]>("/people");

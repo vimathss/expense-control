@@ -1,4 +1,4 @@
-import type { CreatePersonRequest } from "../types/createPerson";
+import type { CreatePersonRequest } from "../types/Person/createPerson";
 import type { PersonFormData } from "../components/PersonForm/PersonForm";
 
 export class PersonMapper{

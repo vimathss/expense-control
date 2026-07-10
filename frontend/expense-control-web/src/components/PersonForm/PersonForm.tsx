@@ -2,7 +2,7 @@ import {useForm} from "react-hook-form"
 import { TextInput } from "../TextInput/TextInput";
 import { Button } from "../Button/Button";
 import { createPerson } from "../../api/person.service";
-import type { CreatePersonRequest } from "../../types/createPerson";
+import type { CreatePersonRequest } from "../../types/Person/createPerson";
 
 export interface PersonFormData{
     name: string;
