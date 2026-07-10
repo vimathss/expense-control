@@ -5,7 +5,6 @@ export interface PersonResponse{
 }
 
 export interface CreatePersonRequest{
-    id: string;
     name: string;
     age: number;
 }
